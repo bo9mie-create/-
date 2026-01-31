@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>월곶신협 총회안내</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 500px;
+            background: linear-gradient(180deg, #e8f4fc 0%, #fef9e7 50%, #fef0e0 100%);
+            border-radius: 20px;
+            border: 4px solid #2c5a9e;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* 상단 헤더 */
+        .header {
+            background: linear-gradient(135deg, #1e4a8a 0%, #3a6db5 50%, #1e4a8a 100%);
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+        
+        /* 메인 콘텐츠 */
+        .main-content {
+            padding: 25px 20px;
+        }
+        
+        /* 신분증 섹션 */
+        .id-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .id-card {
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            border-radius: 12px;
+            padding: 15px;
+            width: 180px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border: 3px solid #5a9bd5;
+            position: relative;
+        }
+        
+        .id-card-clip {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: #4a7ab0;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .id-card-title {
+            background: linear-gradient(90deg, #2c5a9e, #4a90d9);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .id-card-body {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .id-photo {
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(180deg, #c5e3f6, #87ceeb);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .id-photo-icon {
+            width: 35px;
+            height: 40px;
+            background: #5a9bd5;
+            border-radius: 50% 50% 5px 5px;
+            position: relative;
+        }
+        
+        .id-photo-icon::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            background: #5a9bd5;
+            border-radius: 50%;
+        }
+        
+        .id-lines {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 5px;
+        }
+        
+        .id-line {
+            height: 8px;
+            background: linear-gradient(90deg, #5a9bd5, #87ceeb);
+            border-radius: 4px;
+        }
+        
+        .id-line:nth-child(2) { width: 80%; }
+        .id-line:nth-child(3) { width: 90%; }
+        
+        /* 돼지 캐릭터 영역 */
+        .pig-area {
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+        
+        .main-pig {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #ffb6c1, #ff91a4);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .pig-face {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .pig-nose {
+            width: 30px;
+            height: 20px;
+            background: #ff7b8a;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+        
+        .pig-nose::before,
+        .pig-nose::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #d35a6a;
+            border-radius: 50%;
+            top: 6px;
+        }
+        
+        .pig-nose::before { left: 6px; }
+        .pig-nose::after { right: 6px; }
+        
+        .pig-eyes {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .pig-eye {
+            width: 8px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+        }
+        
+        .pig-cape {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(180deg, #ff4444, #cc0000);
+            border-radius: 0 0 20px 20px;
+            transform: skewX(-10deg);
+        }
+        
+        .small-pigs {
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+        
+        .small-pig {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .small-pig.orange { background: #ffa500; top: 0; right: 20px; }
+        .small-pig.red { background: #ff6b6b; top: 5px; right: 0; }
+        .small-pig.yellow { background: #ffd700; top: 20px; right: 35px; }
+        .small-pig.blue { background: #4fc3f7; top: 35px; right: 5px; }
+        .small-pig.green { background: #81c784; top: 50px; right: 25px; }
+        
+        /* 신분증 안내 텍스트 */
+        .id-notice {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        
+        .id-notice .highlight {
+            color: #e74c3c;
+            font-weight: 900;
+        }
+        
+        /* 참석 기념품 섹션 */
+        .gift-section {
+            background: linear-gradient(180deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #90caf9;
+        }
+        
+        .gift-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .gift-icon {
+            font-size: 30px;
+        }
+        
+        .gift-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: #1565c0;
+        }
+        
+        .gift-desc {
+            font-size: 18px;
+            color: #333;
+            padding-left: 5px;
+        }
+        
+        .gift-desc .highlight {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+        
+        /* 경고 섹션 */
+        .warning-section {
+            background: linear-gradient(180deg, #ffebee, #ffcdd2);
+            border-radius: 15px;
+            padding: 20px;
+            border: 3px solid #ef5350;
+            text-align: center;
+        }
+        
+        .warning-header {
+            font-size: 24px;
+            font-weight: 900;
+            color: #c62828;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .warning-icon {
+            font-size: 28px;
+        }
+        
+        .sparkle {
+            color: #ffd700;
+            font-size: 16px;
+        }
+        
+        .warning-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1565c0;
+            line-height: 1.6;
+        }
+        
+        .warning-text .line2 {
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="capture">
+        <!-- 헤더 -->
+        <div class="header">
+            <h1>월곶신협 총회안내</h1>
+        </div>
+        
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <!-- 신분증 섹션 -->
+            <div class="id-section">
+                <div class="id-card">
+                    <div class="id-card-clip"></div>
+                    <div class="id-card-title">신분증</div>
+                    <div class="id-card-body">
+                        <div class="id-photo">
+                            <svg width="35" height="45" viewBox="0 0 35 45">
+                                <circle cx="17.5" cy="12" r="10" fill="#5a9bd5"/>
+                                <ellipse cx="17.5" cy="38" rx="15" ry="12" fill="#5a9bd5"/>
+                            </svg>
+                        </div>
+                        <div class="id-lines">
+                            <div class="id-line"></div>
+                            <div class="id-line"></div>
+                            <div class="id-line"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pig-area">
+                    <svg width="140" height="140" viewBox="0 0 140 140">
+                        <!-- 망토 -->
+                        <path d="M45 95 Q30 130 50 135 L70 100 Z" fill="url(#capeGradient)"/>
+                        
+                        <!-- 메인 돼지 -->
+                        <ellipse cx="75" cy="85" rx="45" ry="42" fill="url(#pigGradient)"/>
+                        
+                        <!-- 돼지 귀 -->
+                        <ellipse cx="45" cy="55" rx="12" ry="15" fill="#ffb6c1"/>
+                        <ellipse cx="105" cy="55" rx="12" ry="15" fill="#ffb6c1"/>
+                        
+                        <!-- 돼지 눈 -->
+                        <ellipse cx="60" cy="80" rx="5" ry="6" fill="#333"/>
+                        <ellipse cx="90" cy="80" rx="5" ry="6" fill="#333"/>
+                        
+                        <!-- 돼지 코 -->
+                        <ellipse cx="75" cy="95" rx="15" ry="10" fill="#ff91a4"/>
+                        <circle cx="70" cy="95" r="4" fill="#d35a6a"/>
+                        <circle cx="80" cy="95" r="4" fill="#d35a6a"/>
+                        
+                        <!-- 작은 돼지들 -->
+                        <circle cx="95" cy="25" r="12" fill="#4fc3f7"/>
+                        <circle cx="115" cy="15" r="10" fill="#ffa726"/>
+                        <circle cx="125" cy="35" r="9" fill="#ff7043"/>
+                        <circle cx="110" cy="45" r="8" fill="#81c784"/>
+                        <circle cx="80" cy="35" r="10" fill="#ce93d8"/>
+                        
+                        <!-- S 로고 -->
+                        <circle cx="75" cy="110" r="8" fill="#ffd700"/>
+                        <text x="75" y="114" text-anchor="middle" fill="#c62828" font-size="12" font-weight="bold">S</text>
+                        
+                        <defs>
+                            <linearGradient id="pigGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffc1cc"/>
+                                <stop offset="100%" style="stop-color:#ffb6c1"/>
+                            </linearGradient>
+                            <linearGradient id="capeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f44336"/>
+                                <stop offset="100%" style="stop-color:#c62828"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 신분증 안내 -->
+            <div class="id-notice">
+                반드시 <span class="highlight">신분증</span>을 지참해 주세요!
+            </div>
+            
+            <!-- 참석 기념품 -->
+            <div class="gift-section">
+                <div class="gift-header">
+                    <span class="gift-icon">🎁</span>
+                    <span class="gift-title">참석 기념품</span>
+                </div>
+                <div class="gift-desc">
+                    총회에 <span class="highlight">직접 오신 분</span>만 기념품을 드립니다
+                </div>
+            </div>
+            
+            <!-- 경고 섹션 -->
+            <div class="warning-section">
+                <div class="warning-header">
+                    <span class="sparkle">✨</span>
+                    <span class="warning-icon">⚠️</span>
+                    <span>꼭 기억하세요</span>
+                    <span class="warning-icon">⚠️</span>
+                    <span class="sparkle">✨</span>
+                </div>
+                <div class="warning-text">
+                    본인만 수령할 수 있습니다<br>
+                    <span class="line2">대리 수령 안 됩니다</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

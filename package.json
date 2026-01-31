@@ -1,0 +1,11 @@
+{
+  "name": "html-to-image",
+  "version": "1.0.0",
+  "description": "HTML to PNG 이미지 변환",
+  "scripts": {
+    "capture": "node capture.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}
