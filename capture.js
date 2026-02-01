@@ -1,11 +1,22 @@
-const puppeteer = require('puppeteer');
+const puppeteer = require('puppeteer-core');
 const path = require('path');
+const { execSync } = require('child_process');
 
 async function captureHTML() {
     console.log('🚀 브라우저 시작 중...');
     
+    // Chrome 경로 찾기
+    let executablePath;
+    try {
+        executablePath = execSync('which google-chrome || which chromium-browser || which chromium').toString().trim();
+    } catch (e) {
+        console.error('Chrome/Chromium을 찾을 수 없습니다.');
+        process.exit(1);
+    }
+    
     const browser = await puppeteer.launch({
         headless: 'new',
+        executablePath,
         args: ['--no-sandbox', '--disable-setuid-sandbox']
     });
     
