@@ -1,0 +1,13 @@
+{
+  "width": 1200,
+  "height": 630,
+  "background_color": "#0b1220",
+  "accent_color": "#22c55e",
+  "text_color": "#e5e7eb",
+  "title": "Generated Image",
+  "subtitle": "Edit image_config.json and rerun the script to regenerate",
+  "font_size_title": 72,
+  "font_size_subtitle": 32,
+  "padding": 80,
+  "output_path": "assets/generated.png"
+}
